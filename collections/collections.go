@@ -1,7 +1,6 @@
 package collections
 
 import (
-	"reflect"
 	"sync"
 )
 
@@ -21,56 +20,24 @@ type SyncIdentityMap struct {
 }
 
 // NewSyncMap return a new SyncIdentityMap
-func NewSyncMap() *SyncIdentityMap {
-	return &SyncIdentityMap{m: make(map[uintptr]interface{})}
-}
+func NewSyncMap() *SyncIdentityMap { _ = "STUB: not implemented"; return nil }
 
 // Get by key
-func (m *SyncIdentityMap) Get(key interface{}) interface{} {
-	m.RLock()
-	keyPtr := genKey(key)
-	value := m.m[keyPtr]
-	m.RUnlock()
-	return value
-}
+func (m *SyncIdentityMap) Get(key interface{}) interface{} { _ = "STUB: not implemented"; return nil }
 
-func genKey(key interface{}) uintptr {
-	keyValue := reflect.ValueOf(key)
-	return keyValue.Pointer()
-}
+func genKey(key interface{}) uintptr { _ = "STUB: not implemented"; return 0 }
 
 // Put key and value to map
 func (m *SyncIdentityMap) Put(key interface{}, value interface{}) {
-	m.Lock()
-	keyPtr := genKey(key)
-	m.m[keyPtr] = value
-	m.Unlock()
+	_ = "STUB: not implemented"
+	return
 }
 
 // Remove value by key
-func (m *SyncIdentityMap) Remove(key interface{}) {
-	m.Lock()
-	keyPtr := genKey(key)
-	delete(m.m, keyPtr)
-	m.Unlock()
-}
+func (m *SyncIdentityMap) Remove(key interface{}) { _ = "STUB: not implemented"; return }
 
 // Size return map len, and is concurrent safe
-func (m *SyncIdentityMap) Size() int {
-	m.RLock()
-	defer m.RUnlock()
-	return len(m.m)
-}
+func (m *SyncIdentityMap) Size() int { _ = "STUB: not implemented"; return 0 }
 
 // Values copy all map's value to slice
-func (m *SyncIdentityMap) Values() []interface{} {
-	m.RLock()
-	defer m.RUnlock()
-	list := make([]interface{}, len(m.m))
-	i := 0
-	for _, v := range m.m {
-		list[i] = v
-		i++
-	}
-	return list
-}
+func (m *SyncIdentityMap) Values() []interface{} { _ = "STUB: not implemented"; return nil }

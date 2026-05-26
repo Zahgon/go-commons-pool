@@ -2,7 +2,6 @@ package pool
 
 import (
 	"context"
-	"errors"
 	"math"
 	"sync"
 	"time"
@@ -189,24 +188,7 @@ type ObjectPoolConfig struct {
 }
 
 // NewDefaultPoolConfig return a ObjectPoolConfig instance init with default value.
-func NewDefaultPoolConfig() *ObjectPoolConfig {
-	return &ObjectPoolConfig{
-		LIFO:                     DefaultLIFO,
-		MaxTotal:                 DefaultMaxTotal,
-		MaxIdle:                  DefaultMaxIdle,
-		MinIdle:                  DefaultMinIdle,
-		MinEvictableIdleTime:     DefaultMinEvictableIdleTime,
-		SoftMinEvictableIdleTime: DefaultSoftMinEvictableIdleTime,
-		NumTestsPerEvictionRun:   DefaultNumTestsPerEvictionRun,
-		EvictionPolicyName:       DefaultEvictionPolicyName,
-		EvictionContext:          context.Background(),
-		TestOnCreate:             DefaultTestOnCreate,
-		TestOnBorrow:             DefaultTestOnBorrow,
-		TestOnReturn:             DefaultTestOnReturn,
-		TestWhileIdle:            DefaultTestWhileIdle,
-		TimeBetweenEvictionRuns:  DefaultTimeBetweenEvictionRuns,
-		BlockWhenExhausted:       DefaultBlockWhenExhausted}
-}
+func NewDefaultPoolConfig() *ObjectPoolConfig { _ = "STUB: not implemented"; return nil }
 
 // AbandonedConfig ObjectPool abandoned strategy config
 type AbandonedConfig struct {
@@ -217,9 +199,7 @@ type AbandonedConfig struct {
 }
 
 // NewDefaultAbandonedConfig return a new AbandonedConfig instance init with default.
-func NewDefaultAbandonedConfig() *AbandonedConfig {
-	return &AbandonedConfig{RemoveAbandonedOnBorrow: false, RemoveAbandonedOnMaintenance: false, RemoveAbandonedTimeout: 5 * time.Minute}
-}
+func NewDefaultAbandonedConfig() *AbandonedConfig { _ = "STUB: not implemented"; return nil }
 
 // EvictionConfig is config for ObjectPool EvictionPolicy
 type EvictionConfig struct {
@@ -241,13 +221,7 @@ type DefaultEvictionPolicy struct {
 
 // Evict do evict by config
 func (p *DefaultEvictionPolicy) Evict(config *EvictionConfig, underTest *PooledObject, idleCount int) bool {
-	idleTime := underTest.GetIdleTime()
-
-	if (config.IdleSoftEvictTime < idleTime &&
-		config.MinIdle < idleCount) ||
-		config.IdleEvictTime < idleTime {
-		return true
-	}
+	_ = "STUB: not implemented"
 	return false
 }
 
@@ -257,21 +231,12 @@ var (
 )
 
 // RegistryEvictionPolicy registry a custom EvictionPolicy with gaven name.
-func RegistryEvictionPolicy(name string, policy EvictionPolicy) {
-	if name == "" || policy == nil {
-		panic(errors.New("invalid argument"))
-	}
-	policiesMutex.Lock()
-	policies[name] = policy
-	policiesMutex.Unlock()
-}
+func RegistryEvictionPolicy(name string, policy EvictionPolicy) { _ = "STUB: not implemented"; return }
 
 // GetEvictionPolicy return a EvictionPolicy by gaven name
 func GetEvictionPolicy(name string) EvictionPolicy {
-	policiesMutex.Lock()
-	defer policiesMutex.Unlock()
-	return policies[name]
-
+	_ = "STUB: not implemented"
+	return *new(EvictionPolicy)
 }
 
 func init() {

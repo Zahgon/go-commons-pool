@@ -1,7 +1,6 @@
 package pool
 
 import (
-	"fmt"
 	"sync"
 	"time"
 
@@ -58,156 +57,79 @@ type PooledObject struct {
 }
 
 // NewPooledObject return new init PooledObject
-func NewPooledObject(object interface{}) *PooledObject {
-	time := time.Now()
-	return &PooledObject{Object: object, state: StateIdle, CreateTime: time, LastUseTime: time, LastBorrowTime: time, LastReturnTime: time}
-}
+func NewPooledObject(object interface{}) *PooledObject { _ = "STUB: not implemented"; return nil }
 
 // GetActiveTime return the time that this object last spent in the the active state
 func (o *PooledObject) GetActiveTime() time.Duration {
+	_ = "STUB: not implemented"
 	// Take copies to avoid concurrent issues
-	rTime := o.LastReturnTime
-	bTime := o.LastBorrowTime
-
-	if rTime.After(bTime) {
-		return rTime.Sub(bTime)
-	}
-	return time.Since(bTime)
+	return *new(time.Duration)
 }
 
 // GetIdleTime the time that this object last spend in the the idle state
 func (o *PooledObject) GetIdleTime() time.Duration {
-	elapsed := time.Since(o.LastReturnTime)
-	// elapsed may be negative if:
-	// - another goroutine updates lastReturnTime during the calculation window
-	if elapsed >= 0 {
-		return elapsed
-	}
-	return 0
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
+
+// elapsed may be negative if:
+// - another goroutine updates lastReturnTime during the calculation window
 
 // GetLastUsedTime return an estimate of the last time this object was used.
 func (o *PooledObject) GetLastUsedTime() time.Time {
-	trackedUse, ok := o.Object.(TrackedUse)
-	if ok && trackedUse.GetLastUsed().After(o.LastUseTime) {
-		return trackedUse.GetLastUsed()
-	}
-	return o.LastUseTime
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
-func (o *PooledObject) doAllocate() bool {
-	if o.state == StateIdle {
-		o.state = StateAllocated
-		o.LastBorrowTime = time.Now()
-		o.LastUseTime = o.LastBorrowTime
-		o.BorrowedCount++
-		//if (logAbandoned) {
-		//borrowedBy = new AbandonedObjectCreatedException();
-		//}
-		return true
-	} else if o.state == StateEviction {
-		// TODO Allocate anyway and ignore eviction test
-		o.state = StateEvictionReturnToHead
-		return false
-	}
-	// TODO if validating and testOnBorrow == true then pre-allocate for
-	// performance
-	return false
-}
+func (o *PooledObject) doAllocate() bool { _ = "STUB: not implemented"; return false }
+
+//if (logAbandoned) {
+//borrowedBy = new AbandonedObjectCreatedException();
+//}
+
+// TODO Allocate anyway and ignore eviction test
+
+// TODO if validating and testOnBorrow == true then pre-allocate for
+// performance
 
 // Allocate this object
-func (o *PooledObject) Allocate() bool {
-	o.lock.Lock()
-	result := o.doAllocate()
-	o.lock.Unlock()
-	return result
-}
+func (o *PooledObject) Allocate() bool { _ = "STUB: not implemented"; return false }
 
-func (o *PooledObject) doDeallocate() bool {
-	if o.state == StateAllocated ||
-		o.state == StateReturning {
-		o.state = StateIdle
-		o.LastReturnTime = time.Now()
-		//borrowedBy = nil;
-		return true
-	}
-	return false
-}
+func (o *PooledObject) doDeallocate() bool { _ = "STUB: not implemented"; return false }
+
+//borrowedBy = nil;
 
 // Deallocate this object
-func (o *PooledObject) Deallocate() bool {
-	o.lock.Lock()
-	result := o.doDeallocate()
-	o.lock.Unlock()
-	return result
-}
+func (o *PooledObject) Deallocate() bool { _ = "STUB: not implemented"; return false }
 
 // Invalidate this object
-func (o *PooledObject) Invalidate() {
-	o.lock.Lock()
-	o.invalidate()
-	o.lock.Unlock()
-}
+func (o *PooledObject) Invalidate() { _ = "STUB: not implemented"; return }
 
-func (o *PooledObject) invalidate() {
-	o.state = StateInvalid
-}
+func (o *PooledObject) invalidate() { _ = "STUB: not implemented"; return }
 
 // GetState return current state of this object
 func (o *PooledObject) GetState() PooledObjectState {
-	o.lock.Lock()
-	defer o.lock.Unlock()
-	return o.state
+	_ = "STUB: not implemented"
+	return *new(PooledObjectState)
 }
 
 // MarkAbandoned mark this object to Abandoned state
-func (o *PooledObject) MarkAbandoned() {
-	o.lock.Lock()
-	o.markAbandoned()
-	o.lock.Unlock()
-}
+func (o *PooledObject) MarkAbandoned() { _ = "STUB: not implemented"; return }
 
-func (o *PooledObject) markAbandoned() {
-	o.state = StateAbandoned
-}
+func (o *PooledObject) markAbandoned() { _ = "STUB: not implemented"; return }
 
 // MarkReturning mark this object to Returning state
-func (o *PooledObject) MarkReturning() {
-	o.lock.Lock()
-	o.markReturning()
-	o.lock.Unlock()
-}
+func (o *PooledObject) MarkReturning() { _ = "STUB: not implemented"; return }
 
-func (o *PooledObject) markReturning() {
-	o.state = StateReturning
-}
+func (o *PooledObject) markReturning() { _ = "STUB: not implemented"; return }
 
 // StartEvictionTest attempt to place the pooled object in the EVICTION state
-func (o *PooledObject) StartEvictionTest() bool {
-	o.lock.Lock()
-	defer o.lock.Unlock()
-	if o.state == StateIdle {
-		o.state = StateEviction
-		return true
-	}
-
-	return false
-}
+func (o *PooledObject) StartEvictionTest() bool { _ = "STUB: not implemented"; return false }
 
 // EndEvictionTest  called to inform the object that the eviction test has ended.
 func (o *PooledObject) EndEvictionTest(idleQueue *collections.LinkedBlockingDeque) bool {
-	o.lock.Lock()
-	defer o.lock.Unlock()
-	if o.state == StateEviction {
-		o.state = StateIdle
-		return true
-	} else if o.state == StateEvictionReturnToHead {
-		o.state = StateIdle
-		if !idleQueue.OfferFirst(o) {
-			// TODO - Should never happen
-			panic(fmt.Errorf("Should never happen"))
-		}
-	}
-
+	_ = "STUB: not implemented"
 	return false
 }
+
+// TODO - Should never happen

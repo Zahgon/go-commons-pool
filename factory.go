@@ -2,7 +2,6 @@ package pool
 
 import (
 	"context"
-	"errors"
 )
 
 // PooledObjectFactory is factory interface for ObjectPool
@@ -59,7 +58,8 @@ type DefaultPooledObjectFactory struct {
 // NewPooledObjectFactorySimple return a DefaultPooledObjectFactory, only custom MakeObject func
 func NewPooledObjectFactorySimple(
 	create func(context.Context) (interface{}, error)) PooledObjectFactory {
-	return NewPooledObjectFactory(create, nil, nil, nil, nil)
+	_ = "STUB: not implemented"
+	return *new(PooledObjectFactory)
 }
 
 // NewPooledObjectFactory return a DefaultPooledObjectFactory, init with gaven func.
@@ -69,56 +69,38 @@ func NewPooledObjectFactory(
 	validate func(ctx context.Context, object *PooledObject) bool,
 	activate func(ctx context.Context, object *PooledObject) error,
 	passivate func(ctx context.Context, object *PooledObject) error) PooledObjectFactory {
-	if create == nil {
-		panic(errors.New("make function can not be nil"))
-	}
-	return &DefaultPooledObjectFactory{
-		make: func(ctx context.Context) (*PooledObject, error) {
-			o, err := create(ctx)
-			if err != nil {
-				return nil, err
-			}
-			return NewPooledObject(o), nil
-		},
-		destroy:   destroy,
-		validate:  validate,
-		activate:  activate,
-		passivate: passivate}
+	_ = "STUB: not implemented"
+	return *new(PooledObjectFactory)
 }
 
 // MakeObject see PooledObjectFactory.MakeObject
 func (f *DefaultPooledObjectFactory) MakeObject(ctx context.Context) (*PooledObject, error) {
-	return f.make(ctx)
+	_ = "STUB: not implemented"
+	return nil,
+
+		// DestroyObject see PooledObjectFactory.DestroyObject
+		nil
 }
 
-// DestroyObject see PooledObjectFactory.DestroyObject
 func (f *DefaultPooledObjectFactory) DestroyObject(ctx context.Context, object *PooledObject) error {
-	if f.destroy != nil {
-		return f.destroy(ctx, object)
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // ValidateObject see PooledObjectFactory.ValidateObject
 func (f *DefaultPooledObjectFactory) ValidateObject(ctx context.Context, object *PooledObject) bool {
-	if f.validate != nil {
-		return f.validate(ctx, object)
-	}
-	return true
+	_ = "STUB: not implemented"
+	return false
 }
 
 // ActivateObject see PooledObjectFactory.ActivateObject
 func (f *DefaultPooledObjectFactory) ActivateObject(ctx context.Context, object *PooledObject) error {
-	if f.activate != nil {
-		return f.activate(ctx, object)
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // PassivateObject see PooledObjectFactory.PassivateObject
 func (f *DefaultPooledObjectFactory) PassivateObject(ctx context.Context, object *PooledObject) error {
-	if f.passivate != nil {
-		return f.passivate(ctx, object)
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
